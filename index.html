@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://i.imgur.com/iAA4oVW.png">
  <link rel="icon" type="image/png" sizes="16x16" href="https://i.imgur.com/iAA4oVW.png">
  <link rel="shortcut icon" href="https://i.imgur.com/iAA4oVW.png">
-  <link rel="preconnect" href="https://pikatking.com/">
+  <link rel="preconnect" href="https://pikatfurdi.com/">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
         :root {
@@ -484,6 +484,31 @@
       font-weight: 850;
       text-decoration: none;
     }
+
+    /* ===== SANTA TERBANG (kereta rusa) ===== */
+    .santa-fly {
+      position: fixed; z-index: 38; top: 15vh; left: 0;
+      width: clamp(230px, 46vw, 420px); pointer-events: none;
+      transform: translateX(-130%);
+      animation: santa-cross 22s linear infinite;
+      animation-delay: 1.5s;
+      filter: drop-shadow(0 10px 10px rgba(50, 0, 10, .4));
+    }
+    .santa-fly svg { display: block; width: 100%; height: auto; overflow: visible; animation: santa-bob 2.2s ease-in-out infinite; }
+    @keyframes santa-cross {
+      0%   { transform: translateX(-130%); }
+      60%  { transform: translateX(calc(100vw + 30%)); }
+      100% { transform: translateX(calc(100vw + 30%)); }
+    }
+    @keyframes santa-bob {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-14px) rotate(1.5deg); }
+    }
+    .santa-fly .twinkle { animation: twinkle 1s ease-in-out infinite alternate; }
+    .santa-fly .twinkle:nth-of-type(2n) { animation-delay: .35s; }
+    .santa-fly .twinkle:nth-of-type(3n) { animation-delay: .7s; }
+    @keyframes twinkle { from { opacity: .2; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .santa-fly { display: none; } }
     @media (max-width: 600px) {
       .topbar { height: 66px; padding: 0 14px; }
       .menu-button { left: 14px; width: 40px; height: 40px; }
@@ -523,10 +548,16 @@
     c.setAttribute('aria-hidden', 'true');
     document.body.appendChild(c);
     var ctx = c.getContext('2d'), w, h, flakes = [];
+    /* Gambar PNG salju. Isi SNOW_PNG_URL dengan link PNG sendiri (mis. 'images/snowflake.png'),
+       kosongkan untuk memakai PNG bawaan yang sudah tertanam. */
+    var SNOW_PNG_URL = '';
+    var snowImg = new Image();
+    snowImg.src = SNOW_PNG_URL || 'data:image/png;base64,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';
     function make(randomY) {
       return { x: Math.random() * w, y: randomY ? Math.random() * h : -10,
                r: Math.random() * 3 + 1, s: Math.random() + 0.5,
-               d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.5 };
+               d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.5,
+               png: Math.random() < 0.45, a: Math.random() * Math.PI * 2, rs: (Math.random() - 0.5) * 0.03 };
     }
     function resize() {
       w = c.width = innerWidth; h = c.height = innerHeight;
@@ -537,12 +568,25 @@
       flakes.forEach(function (f) {
         f.d += 0.015; f.y += f.s + f.r * 0.25; f.x += Math.sin(f.d) * 0.8;
         if (f.y > h + 10) Object.assign(f, make(false));
-        ctx.beginPath();
-        ctx.fillStyle = 'rgba(255,255,255,' + f.o + ')';
-        ctx.shadowColor = 'rgba(255,255,255,.6)';
-        ctx.shadowBlur = 5;
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
+        if (f.png && snowImg.complete && snowImg.naturalWidth) {
+          var sz = f.r * 7 + 8;
+          f.a += f.rs;
+          ctx.save();
+          ctx.globalAlpha = f.o;
+          ctx.shadowColor = 'rgba(255,255,255,.7)';
+          ctx.shadowBlur = 6;
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.a);
+          ctx.drawImage(snowImg, -sz / 2, -sz / 2, sz, sz);
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(255,255,255,' + f.o + ')';
+          ctx.shadowColor = 'rgba(255,255,255,.6)';
+          ctx.shadowBlur = 5;
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
       });
       requestAnimationFrame(draw);
     }
@@ -551,6 +595,50 @@
     draw();
   });
   </script>
+  <!-- Santa Claus terbang dengan kereta rusa -->
+  <div class="santa-fly" aria-hidden="true">
+    <svg viewBox="0 0 430 150" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="trailG" x1="0" x2="1">
+          <stop offset="0" stop-color="#ffe9a8" stop-opacity="0"/>
+          <stop offset="1" stop-color="#ffe9a8" stop-opacity=".75"/>
+        </linearGradient>
+        <g id="deer">
+          <path d="M30 82 L10 98 M40 88 L22 106" stroke="#6e4520" stroke-width="5" stroke-linecap="round"/>
+          <path d="M78 88 L100 100 M70 92 L90 108" stroke="#6e4520" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="55" cy="78" rx="34" ry="15" fill="#8b5a2b"/>
+          <path d="M80 70 L98 52 L108 58 L92 82 Z" fill="#8b5a2b"/>
+          <circle cx="102" cy="52" r="11" fill="#8b5a2b"/>
+          <circle cx="112" cy="55" r="4.5" fill="#ff2d2d"/>
+          <circle cx="99" cy="49" r="1.8" fill="#222"/>
+          <path d="M98 42 L94 26 M94 26 L86 22 M95 32 L102 26 M104 42 L110 28 M110 28 L118 26" stroke="#5a3a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+      </defs>
+      <rect x="-170" y="72" width="190" height="16" rx="8" fill="url(#trailG)"/>
+      <circle class="twinkle" cx="-120" cy="62" r="3" fill="#fff3c0"/>
+      <circle class="twinkle" cx="-70" cy="98" r="2.5" fill="#fff"/>
+      <circle class="twinkle" cx="-30" cy="60" r="2" fill="#ffd966"/>
+      <circle class="twinkle" cx="-150" cy="92" r="2" fill="#fff"/>
+      <use href="#deer" x="0" y="0"/>
+      <use href="#deer" x="92" y="6"/>
+      <path d="M200 88 Q235 92 262 90" stroke="#ffd24a" stroke-width="2" fill="none"/>
+      <path d="M258 96 H388 Q404 96 402 80 Q400 72 390 76 L378 112 Q373 122 358 122 L274 122 Q258 122 258 108 Z" fill="#c1121f"/>
+      <path d="M262 106 H376" stroke="#ffd24a" stroke-width="3"/>
+      <path d="M254 136 H396 Q412 136 411 122" stroke="#ffd24a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M288 122 V136 M362 122 V136" stroke="#ffd24a" stroke-width="3"/>
+      <ellipse cx="282" cy="86" rx="24" ry="21" fill="#b07a3c"/>
+      <path d="M270 68 L294 68 L290 74 L274 74 Z" fill="#7a4f1f"/>
+      <circle cx="316" cy="84" r="17" fill="#d81f2d"/>
+      <circle cx="318" cy="62" r="10.5" fill="#ffd6b0"/>
+      <path d="M307 64 Q318 90 329 64 Q318 72 307 64 Z" fill="#fff"/>
+      <circle cx="322" cy="61" r="1.6" fill="#222"/>
+      <path d="M306 56 Q318 34 332 54 Z" fill="#d81f2d"/>
+      <rect x="305" y="52" width="28" height="6" rx="3" fill="#fff"/>
+      <circle cx="335" cy="45" r="4.5" fill="#fff"/>
+      <path d="M330 80 L344 88" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
   <div id="notif-container" aria-live="polite" aria-label="Notifikasi"></div>
   <div class="topbar">
     <div class="topbar-content">
@@ -567,8 +655,8 @@
       <button class="close-nav" id="closeNav" type="button" aria-label="Tutup menu">×</button>
     </div>
     <p class="nav-label">MENU UTAMA</p>
-    <a href="https://pikatking.com/"><span class="nav-icon" aria-hidden="true">⌂</span>Lobby Utama</a>
-    <a href="https://pikatking.com/"><span class="nav-icon" aria-hidden="true">＋</span>Daftar Akun</a>
+    <a href="https://pikatfurdi.com//"><span class="nav-icon" aria-hidden="true">⌂</span>Lobby Utama</a>
+    <a href="https://pikatfurdi.com//"><span class="nav-icon" aria-hidden="true">＋</span>Daftar Akun</a>
     <a href="#riwayat"><span class="nav-icon" aria-hidden="true">▤</span>Riwayat Klaim</a>
     <a href="https://ertepe.luvtoberi.com/index.html?rtp=pikat4d"><span class="nav-icon" aria-hidden="true">◷</span>RTP Live</a>
   </nav>
@@ -586,14 +674,14 @@
 
     <section class="slider-container" aria-label="Galeri promosi">
       <div class="slider-wrapper" id="slider">
-        <img src="https://img.viva88athenae.com/events/pg-dec-26.jpg" alt="Promosi PIKAT4D 1">
-        <img src="https://img.viva88athenae.com/events/pp-oktober-26.jpg" alt="Promosi PIKAT4D 2">
-        <img src="https://img.viva88athenae.com/events/sg-dec-26.jpg" alt="Promosi PIKAT4D 3">
-        <img src="https://img.viva88athenae.com/events/fs-dec-26.jpg" alt="Promosi PIKAT4D 4">
-        <img src="https://img.viva88athenae.com/events/l22-dec-26.jpg" alt="Promosi PIKAT4D 5">
-        <img src="https://img.viva88athenae.com/events/ps-des-26.jpg" alt="Promosi PIKAT4D 6">
-        <img src="https://img.viva88athenae.com/events/fgs-dec-26.jpg" alt="Promosi PIKAT4D 7">
-        <img src="https://img.viva88athenae.com/events/pp-amaze-dec-26.jpg" alt="Promosi PIKAT4D 8">
+        <img src="https://i.imgur.com/0I5uuHN.png" alt="Promosi PIKAT4D 1">
+        <img src="https://i.imgur.com/9ywCdgr.png" alt="Promosi PIKAT4D 2">
+        <img src="https://i.imgur.com/cz3G0jw.png" alt="Promosi PIKAT4D 3">
+        <img src="https://i.imgur.com/lGNH9G0.png" alt="Promosi PIKAT4D 4">
+        <img src="https://i.imgur.com/TaeXcAg.png" alt="Promosi PIKAT4D 5">
+        <img src="https://i.imgur.com/p8hYPJH.png" alt="Promosi PIKAT4D 6">
+        <img src="https://i.imgur.com/idnXs5b.png" alt="Promosi PIKAT4D 7">
+        <img src="https://i.imgur.com/jZhdJYm.png" alt="Promosi PIKAT4D 8">
       </div>
     </section>
 
@@ -639,7 +727,7 @@
     <footer class="page-footer">PIKAT4D · Silakan hubungi layanan pelanggan melalui tautan yang tersedia.</footer>
   </main>
 
-  <a href="https://pikatking.com/" class="fab-wa fab-cs" data-label="Live Chat" aria-label="Buka layanan PIKAT4D">
+  <a href="https://pikatfurdi.com/" class="fab-wa fab-cs" data-label="Live Chat" aria-label="Buka layanan PIKAT4D">
     <img src="https://img.icons8.com/color/38/whatsapp--v1.png" alt="">
   </a>
 
@@ -665,7 +753,7 @@
       <h2 id="modalTitle">BOX TERBUKA!</h2>
       <div id="prizeAmount">IDR 0</div>
       <p id="modalDescription">Selamat untuk <b id="displayUser">USER</b>! Screenshot pesan ini dan berikan kepada Customer Service.</p>
-      <a href="https://pikatking.com/" class="chat-btn">KLAIM KE LIVE CHAT</a>
+      <a href="https://pikatfurdi.com/" class="chat-btn">KLAIM KE LIVE CHAT</a>
     </section>
   </div>
 
